@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قالب إدخال بيانات الطلاب</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 90%;
+            width: 100%;
+            margin: 2rem auto;
+            background-color: white;
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+        }
+        .form-input, .form-select {
+            display: block;
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.75rem;
+            font-size: 1rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            background-color: #f9fafb;
+        }
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+        }
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.2s;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        .table-container {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 0.5rem;
+        }
+        th, td {
+            padding: 0.75rem 1rem;
+            text-align: right;
+        }
+        th {
+            background-color: #f9fafb;
+            font-weight: 600;
+            color: #4b5563;
+        }
+        tr:nth-child(even) {
+            background-color: #f3f4f6;
+        }
+        tr:hover {
+            background-color: #e5e7eb;
+        }
+        .table-row-rounded {
+            border-radius: 0.75rem;
+        }
+        .table-row-rounded td:first-child {
+            border-top-right-radius: 0.75rem;
+            border-bottom-right-radius: 0.75rem;
+        }
+        .table-row-rounded td:last-child {
+            border-top-left-radius: 0.75rem;
+            border-bottom-left-radius: 0.75rem;
+        }
+        .table-row-rounded th:first-child {
+            border-top-right-radius: 0.75rem;
+            border-bottom-right-radius: 0.75rem;
+        }
+        .table-row-rounded th:last-child {
+            border-top-left-radius: 0.75rem;
+            border-bottom-left-radius: 0.75rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center p-4">
+    <div class="container flex flex-col gap-6">
+        <h1 class="text-3xl font-bold text-gray-800 text-center mb-4">قالب إدخال بيانات الطلاب المتخلفين عن الاختبار</h1>
+        <div id="initial-form-container">
+            <form id="initial-form" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="col-span-1">
+                    <label for="college" class="block text-gray-700 font-semibold mb-2">الكلية</label>
+                    <select id="college" name="college" class="form-select">
+                        <option value="">اختر الكلية</option>
+                        <option value="كلية الشريعة والقانون">كلية الشريعة والقانون</option>
+                        <option value="كلية التربية">كلية التربية</option>
+                        <option value="كلية الآداب والعلوم الإنسانية">كلية الآداب والعلوم الإنسانية</option>
+                        <option value="كلية العلوم">كلية العلوم</option>
+                        <option value="كلية التجارة والاقتصاد">كلية التجارة والاقتصاد</option>
+                        <option value="كلية الطب والعلوم الصحية">كلية الطب والعلوم الصحية</option>
+                        <option value="كلية الهندسة">كلية الهندسة</option>
+                        <option value="كلية الزراعة والأغذية والبيئة">كلية الزراعة والأغذية والبيئة</option>
+                        <option value="كلية الصيدلة">كلية الصيدلة</option>
+                        <option value="كلية الإعلام">كلية الإعلام</option>
+                        <option value="كلية اللغات">كلية اللغات</option>
+                        <option value="كلية طب الأسنان">كلية طب الأسنان</option>
+                        <option value="كلية الحاسوب وتكنولوجيا المعلومات">كلية الحاسوب وتكنولوجيا المعلومات</option>
+                        <option value="كلية التربية الرياضية">كلية التربية الرياضية</option>
+                        <option value="كلية الطب البيطري">كلية الطب البيطري</option>
+                        <option value="كلية البترول والموارد الطبيعية">كلية البترول والموارد الطبيعية</option>
+                        <option value="كلية العلوم الطبية التطبيقية">كلية العلوم الطبية التطبيقية</option>
+                    </select>
+                </div>
+                <div class="col-span-1">
+                    <label for="level" class="block text-gray-700 font-semibold mb-2">المستوى</label>
+                    <select id="level" name="level" class="form-select">
+                        <option value="">اختر المستوى</option>
+                        <option value="المستوى الأول">المستوى الأول</option>
+                        <option value="المستوى الثاني">المستوى الثاني</option>
+                        <option value="المستوى الثالث">المستوى الثالث</option>
+                        <option value="المستوى الرابع">المستوى الرابع</option>
+                        <option value="المستوى الخامس">المستوى الخامس</option>
+                        <option value="المستوى السادس">المستوى السادس</option>
+                    </select>
+                </div>
+                <div class="col-span-1">
+                    <label for="subject" class="block text-gray-700 font-semibold mb-2">اسم المادة</label>
+                    <input type="text" id="subject" name="subject" class="form-input" placeholder="أدخل اسم المادة">
+                </div>
+                <div class="col-span-1">
+                    <label for="examDate" class="block text-gray-700 font-semibold mb-2">تاريخ الاختبار</label>
+                    <input type="date" id="examDate" name="examDate" class="form-input">
+                </div>
+                <div class="col-span-1 md:col-span-2 lg:col-span-3 flex justify-center mt-4">
+                    <button type="button" id="startBtn" class="btn bg-blue-500 hover:bg-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-300">
+                        <i class="fas fa-play-circle ml-2"></i>بدء الإدخال
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div id="main-form-container" class="hidden">
+            <hr class="my-8 border-gray-300">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4 text-center">أدخل بيانات الطلاب</h2>
+            <div id="fixed-data-display" class="bg-gray-50 p-4 rounded-xl mb-6">
+                <p class="text-sm text-gray-600">البيانات الثابتة لكل الطلاب:</p>
+                <ul class="list-disc list-inside text-gray-800 font-semibold text-lg">
+                    <li><span class="text-gray-600">الكلية:</span> <span id="fixed-college"></span></li>
+                    <li><span class="text-gray-600">المستوى:</span> <span id="fixed-level"></span></li>
+                    <li><span class="text-gray-600">المادة:</span> <span id="fixed-subject"></span></li>
+                    <li><span class="text-gray-600">تاريخ الاختبار:</span> <span id="fixed-examDate"></span></li>
+                </ul>
+            </div>
+            <div class="flex items-center justify-center mb-6">
+                <label for="studentCount" class="text-gray-700 font-semibold ml-4">عدد الطلاب:</label>
+                <input type="number" id="studentCount" min="1" class="form-input w-20 text-center" value="1">
+                <button type="button" id="generateFieldsBtn" class="btn bg-green-500 hover:bg-green-600 focus:outline-none focus:ring-4 focus:ring-green-300 mr-4">
+                    <i class="fas fa-magic ml-2"></i>إنشاء حقول
+                </button>
+            </div>
+            <form id="student-list-form">
+                <div id="student-fields" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Dynamic fields will be added here -->
+                </div>
+                <div class="flex justify-center mt-6">
+                    <button type="button" id="saveStudentsBtn" class="btn bg-blue-500 hover:bg-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-300">
+                        <i class="fas fa-save ml-2"></i>حفظ الطلاب
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <hr class="my-8 border-gray-300">
+
+        <h2 class="text-2xl font-bold text-gray-800 mb-4 text-center">كشف تفصيلي بالطلاب</h2>
+        <div class="table-container">
+            <table id="studentsTable" class="min-w-full">
+                <thead>
+                    <tr class="table-row-rounded">
+                        <th class="py-3 px-4 rounded-tr-lg">الكلية</th>
+                        <th class="py-3 px-4">المستوى</th>
+                        <th class="py-3 px-4">اسم الطالب</th>
+                        <th class="py-3 px-4">اسم المادة</th>
+                        <th class="py-3 px-4">تاريخ الاختبار</th>
+                        <th class="py-3 px-4 rounded-tl-lg">المبلغ المتبقي ($)</th>
+                    </tr>
+                </thead>
+                <tbody id="studentsTableBody" class="divide-y divide-gray-200">
+                    <!-- Data will be added here -->
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="flex justify-center mt-6 gap-4">
+            <button id="exportPdfBtn" class="btn bg-red-500 hover:bg-red-600 focus:outline-none focus:ring-4 focus:ring-red-300">
+                <i class="fas fa-file-pdf ml-2"></i>حفظ كملف PDF
+            </button>
+        </div>
+        <div id="statusMessage" class="mt-4 text-center text-red-500 font-medium hidden"></div>
+        <div id="successMessage" class="mt-4 text-center text-green-500 font-medium hidden"></div>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const initialForm = document.getElementById('initial-form');
+            const initialFormContainer = document.getElementById('initial-form-container');
+            const mainFormContainer = document.getElementById('main-form-container');
+            const startBtn = document.getElementById('startBtn');
+            const studentCountInput = document.getElementById('studentCount');
+            const generateFieldsBtn = document.getElementById('generateFieldsBtn');
+            const studentFieldsContainer = document.getElementById('student-fields');
+            const saveStudentsBtn = document.getElementById('saveStudentsBtn');
+            const studentsTableBody = document.getElementById('studentsTableBody');
+            const exportPdfBtn = document.getElementById('exportPdfBtn');
+            const statusMessage = document.getElementById('statusMessage');
+            const successMessage = document.getElementById('successMessage');
+
+            let fixedData = {};
+
+            startBtn.addEventListener('click', () => {
+                const college = document.getElementById('college').value;
+                const level = document.getElementById('level').value;
+                const subject = document.getElementById('subject').value;
+                const examDate = document.getElementById('examDate').value;
+
+                if (!college || !level || !subject || !examDate) {
+                    statusMessage.textContent = 'الرجاء تعبئة جميع الحقول الأساسية.';
+                    statusMessage.classList.remove('hidden');
+                    return;
+                }
+
+                fixedData = { college, level, subject, examDate };
+                document.getElementById('fixed-college').textContent = college;
+                document.getElementById('fixed-level').textContent = level;
+                document.getElementById('fixed-subject').textContent = subject;
+                document.getElementById('fixed-examDate').textContent = examDate;
+
+                initialFormContainer.classList.add('hidden');
+                mainFormContainer.classList.remove('hidden');
+                statusMessage.classList.add('hidden');
+            });
+
+            generateFieldsBtn.addEventListener('click', () => {
+                const count = parseInt(studentCountInput.value);
+                if (count < 1) {
+                    statusMessage.textContent = 'الرجاء إدخال عدد صالح من الطلاب (1 أو أكثر).';
+                    statusMessage.classList.remove('hidden');
+                    return;
+                }
+                statusMessage.classList.add('hidden');
+                studentFieldsContainer.innerHTML = '';
+                for (let i = 0; i < count; i++) {
+                    const studentFieldDiv = document.createElement('div');
+                    studentFieldDiv.classList.add('col-span-1', 'flex', 'flex-col', 'gap-4', 'p-4', 'bg-gray-50', 'rounded-xl', 'shadow-sm');
+                    studentFieldDiv.innerHTML = `
+                        <p class="text-lg font-bold text-gray-800">بيانات الطالب #${i + 1}</p>
+                        <div>
+                            <label for="studentName-${i}" class="block text-gray-700 font-semibold mb-2">اسم الطالب</label>
+                            <input type="text" id="studentName-${i}" name="studentName" class="form-input" placeholder="أدخل اسم الطالب" required>
+                        </div>
+                        <div>
+                            <label for="remainingAmount-${i}" class="block text-gray-700 font-semibold mb-2">المبلغ المتبقي ($)</label>
+                            <input type="number" id="remainingAmount-${i}" name="remainingAmount" class="form-input" placeholder="أدخل المبلغ المتبقي" required>
+                        </div>
+                    `;
+                    studentFieldsContainer.appendChild(studentFieldDiv);
+                }
+            });
+
+            saveStudentsBtn.addEventListener('click', () => {
+                const studentForms = studentFieldsContainer.querySelectorAll('div');
+                let allData = [];
+                let isValid = true;
+
+                studentForms.forEach((form, index) => {
+                    const studentName = form.querySelector(`[id^="studentName-"]`).value;
+                    const remainingAmount = form.querySelector(`[id^="remainingAmount-"]`).value;
+
+                    if (!studentName || remainingAmount === '') {
+                        isValid = false;
+                        return;
+                    }
+
+                    allData.push({
+                        ...fixedData,
+                        studentName,
+                        remainingAmount
+                    });
+                });
+
+                if (!isValid) {
+                    statusMessage.textContent = 'الرجاء تعبئة جميع حقول الطلاب.';
+                    statusMessage.classList.remove('hidden');
+                    return;
+                }
+                statusMessage.classList.add('hidden');
+
+                studentsTableBody.innerHTML = '';
+                allData.forEach(student => {
+                    const newRow = document.createElement('tr');
+                    newRow.classList.add('table-row-rounded');
+                    newRow.innerHTML = `
+                        <td class="py-3 px-4">${student.college}</td>
+                        <td class="py-3 px-4">${student.level}</td>
+                        <td class="py-3 px-4">${student.studentName}</td>
+                        <td class="py-3 px-4">${student.subject}</td>
+                        <td class="py-3 px-4">${student.examDate}</td>
+                        <td class="py-3 px-4">${student.remainingAmount}</td>
+                    `;
+                    studentsTableBody.appendChild(newRow);
+                });
+                
+                successMessage.textContent = 'تم حفظ بيانات الطلاب بنجاح في الجدول!';
+                successMessage.classList.remove('hidden');
+                setTimeout(() => successMessage.classList.add('hidden'), 3000);
+
+                studentFieldsContainer.innerHTML = '';
+                studentCountInput.value = '1';
+                mainFormContainer.classList.add('hidden');
+                initialFormContainer.classList.remove('hidden');
+                initialForm.reset();
+            });
+
+            exportPdfBtn.addEventListener('click', () => {
+                const tableContainer = document.querySelector('.table-container');
+                if (studentsTableBody.children.length === 0) {
+                    statusMessage.textContent = 'لا توجد بيانات لحفظها.';
+                    statusMessage.classList.remove('hidden');
+                    return;
+                }
+                statusMessage.classList.add('hidden');
+                
+                const originalBg = document.body.style.backgroundColor;
+                const originalContainerBg = document.querySelector('.container').style.backgroundColor;
+                document.body.style.backgroundColor = 'white';
+                document.querySelector('.container').style.backgroundColor = 'white';
+                
+                html2canvas(tableContainer, {
+                    scale: 2,
+                    useCORS: true,
+                    onclone: (document) => {
+                        document.body.style.backgroundColor = 'white';
+                        document.body.style.color = '#000';
+                        document.querySelector('.container').style.backgroundColor = 'white';
+                    }
+                }).then(canvas => {
+                    const imgData = canvas.toDataURL('image/png');
+                    const { jsPDF } = window.jspdf;
+                    const pdf = new jsPDF('p', 'mm', 'a4', true);
+                    const pdfWidth = pdf.internal.pageSize.getWidth();
+                    const pdfHeight = pdf.internal.pageSize.getHeight();
+                    const imgWidth = canvas.width;
+                    const imgHeight = canvas.height;
+                    const ratio = Math.min(pdfWidth / imgWidth, pdfHeight / imgHeight);
+                    const x = (pdfWidth - imgWidth * ratio) / 2;
+                    const y = 10;
+                    pdf.addImage(imgData, 'PNG', x, y, imgWidth * ratio, imgHeight * ratio);
+                    pdf.save('بيانات-الطلاب.pdf');
+                    document.body.style.backgroundColor = originalBg;
+                    document.querySelector('.container').style.backgroundColor = originalContainerBg;
+                });
+            });
+        });
+    </script>
+</body>
+</html>
